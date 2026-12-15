@@ -28,7 +28,7 @@ inputs:
   scanner_version:
     description: "Version (git tag) of the accuknox-aspm-scanner binary to download (v0.17.0 or later: the action runs its pipeline command)"
     required: false
-    default: "v0.17.0"
+    default: "v0.17.2"
   soft_fail:
     description: "Do not fail the build on findings or a failed quality-gate policy. Scans that cannot run or upload, and a gate that cannot be evaluated, still fail."
     required: false
