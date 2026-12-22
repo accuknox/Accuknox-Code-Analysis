@@ -49,7 +49,6 @@ Go to your repository: **Settings → Secrets and variables → Actions → New 
 | Secret Name | Description |
 |-------------|-------------|
 | `ACCUKNOX_TOKEN`    | Your AccuKnox API token for authentication |
-| `ACCUKNOX_ENDPOINT` | The AccuKnox API URL (e.g., `cspm.demo.accuknox.com`) |
 | `ACCUKNOX_LABEL`    | Label used to tag and group scan results |
 <!-- | `ACCUKNOX_GATE_TOKEN` | AccuKnox **user** token for the quality gate (not needed with `quality_gate: false`) | -->
 
@@ -85,7 +84,6 @@ jobs:
 
           # AccuKnox credentials
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           # quality_gate: true                               
           # gate_token: ${{ secrets.ACCUKNOX_GATE_TOKEN }}  
@@ -108,7 +106,7 @@ jobs:
 
 Each example below is a complete, copy-paste workflow. The **per-scanner** examples (one for each `scan_type`) show the minimal set of inputs for a single scan; the **unified** example runs everything in one step.
 
-All examples assume the following secrets are configured: `ACCUKNOX_TOKEN`, `ACCUKNOX_ENDPOINT`, `ACCUKNOX_LABEL`, `ACCUKNOX_GATE_TOKEN`.
+All examples assume the following secrets are configured: `ACCUKNOX_TOKEN`, `ACCUKNOX_LABEL`, `ACCUKNOX_GATE_TOKEN`.
 
 ### 1. SAST
 
@@ -127,7 +125,6 @@ jobs:
         with:
           scan_type: "sast"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           quality_gate: true                               # let the AccuKnox policy decide the build
           gate_token: ${{ secrets.ACCUKNOX_GATE_TOKEN }}   # AccuKnox user token for the quality gate
@@ -151,7 +148,6 @@ jobs:
         with:
           scan_type: "sca"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           quality_gate: true                               # let the AccuKnox policy decide the build
           gate_token: ${{ secrets.ACCUKNOX_GATE_TOKEN }}   # AccuKnox user token for the quality gate
@@ -177,7 +173,6 @@ jobs:
         with:
           scan_type: "secret"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           quality_gate: true                               # let the AccuKnox policy decide the build
           gate_token: ${{ secrets.ACCUKNOX_GATE_TOKEN }}   # AccuKnox user token for the quality gate
@@ -201,7 +196,6 @@ jobs:
         with:
           scan_type: "iac"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           quality_gate: true                               # let the AccuKnox policy decide the build
           gate_token: ${{ secrets.ACCUKNOX_GATE_TOKEN }}   # AccuKnox user token for the quality gate
@@ -225,7 +219,6 @@ jobs:
         with:
           scan_type: "ml"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           quality_gate: true                               # let the AccuKnox policy decide the build
           gate_token: ${{ secrets.ACCUKNOX_GATE_TOKEN }}   # AccuKnox user token for the quality gate
@@ -261,7 +254,6 @@ jobs:
         with:
           scan_type: "sbom"
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           quality_gate: true                               # let the AccuKnox policy decide the build
           gate_token: ${{ secrets.ACCUKNOX_GATE_TOKEN }}   # AccuKnox user token for the quality gate
@@ -296,7 +288,6 @@ jobs:
 
           # AccuKnox credentials
           accuknox_token: ${{ secrets.ACCUKNOX_TOKEN }}
-          accuknox_endpoint: ${{ secrets.ACCUKNOX_ENDPOINT }}
           accuknox_label: ${{ secrets.ACCUKNOX_LABEL }}
           quality_gate: true                               # let the AccuKnox policy decide the build
           gate_token: ${{ secrets.ACCUKNOX_GATE_TOKEN }}   # AccuKnox user token for the quality gate
@@ -365,9 +356,8 @@ Notes:
 |-------|-------------|-------------------|---------|
 | `scan_type` | Scans to run, in order (comma/space separated): `sast`, `sca`, `secret`, `iac`, `ml`, `sbom` | Required | — |
 | `accuknox_token` | API token for authenticating with AccuKnox SaaS | Required | — |
-| `accuknox_endpoint` | URL of the AccuKnox Console to push results | Required | — |
 | `accuknox_label` | Label used in AccuKnox SaaS to organise and identify results | Required | — |
-| `scanner_version` | Git tag of the `accuknox-aspm-scanner` binary to download (`v0.17.0` or later) | Optional | `v0.17.0` |
+| `scanner_version` | Git tag of the `accuknox-aspm-scanner` binary to download (`v0.17.0` or later) | Optional | `v0.17.4` |
 | `quality_gate` | Let the AccuKnox quality-gate policy decide the build for `sast`, `sca`, `secret`, `iac`, `sbom` | Optional | `false` |
 | `gate_token` | AccuKnox **user** token for the quality-gate API. Required when `quality_gate` is `true` | Optional* | `""` |
 | `gate_timeout` | Seconds to wait for the quality-gate verdict | Optional | `300` |

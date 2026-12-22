@@ -16,9 +16,6 @@ inputs:
   # ------------------------------------------------------------------
   # Common AccuKnox configuration
   # ------------------------------------------------------------------
-  accuknox_endpoint:
-    description: "AccuKnox CSPM panel endpoint URL"
-    required: true
   accuknox_token:
     description: "Token for authenticating with the AccuKnox CSPM panel"
     required: true
@@ -28,7 +25,7 @@ inputs:
   scanner_version:
     description: "Version (git tag) of the accuknox-aspm-scanner binary to download (v0.17.0 or later: the action runs its pipeline command)"
     required: false
-    default: "v0.17.0"
+    default: "v0.17.4"
   soft_fail:
     description: "Do not fail the build on findings or a failed quality-gate policy. Scans that cannot run or upload, and a gate that cannot be evaluated, still fail."
     required: false
@@ -204,7 +201,6 @@ runs:
       shell: bash
       env:
         SCAN_TYPE: ${{ inputs.scan_type }}
-        ACCUKNOX_ENDPOINT: ${{ inputs.accuknox_endpoint }}
         ACCUKNOX_TOKEN: ${{ inputs.accuknox_token }}
         ACCUKNOX_LABEL: ${{ inputs.accuknox_label }}
         SCANNER_VERSION: ${{ inputs.scanner_version }}
@@ -217,8 +213,8 @@ runs:
         ML_SOURCE_TYPE: ${{ inputs.ml_source_type }}
       run: |
         set -e
-        if [ -z "$ACCUKNOX_ENDPOINT" ] || [ -z "$ACCUKNOX_TOKEN" ] || [ -z "$ACCUKNOX_LABEL" ]; then
-          echo "::error::accuknox_endpoint, accuknox_token and accuknox_label must be set. Pull requests from forks and Dependabot do not receive repository secrets."
+        if [ -z "$ACCUKNOX_TOKEN" ] || [ -z "$ACCUKNOX_LABEL" ]; then
+          echo "::error::accuknox_token and accuknox_label must be set. Pull requests from forks and Dependabot do not receive repository secrets."
           exit 1
         fi
         QUALITY_GATE="$(echo "$QUALITY_GATE" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')"
@@ -382,7 +378,6 @@ runs:
       id: scan
       shell: bash
       env:
-        ACCUKNOX_ENDPOINT: ${{ inputs.accuknox_endpoint }}
         ACCUKNOX_TOKEN: ${{ inputs.accuknox_token }}
         ACCUKNOX_LABEL: ${{ inputs.accuknox_label }}
         ACCUKNOX_GATE_TOKEN: ${{ inputs.gate_token }}
