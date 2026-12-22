@@ -16,6 +16,10 @@ inputs:
   # ------------------------------------------------------------------
   # Common AccuKnox configuration
   # ------------------------------------------------------------------
+  accuknox_endpoint:
+    description: "Optional AccuKnox CSPM panel endpoint URL. Leave unset to use the endpoint named in the token."
+    required: false
+    default: ""
   accuknox_token:
     description: "Token for authenticating with the AccuKnox CSPM panel"
     required: true
@@ -201,6 +205,7 @@ runs:
       shell: bash
       env:
         SCAN_TYPE: ${{ inputs.scan_type }}
+        ACCUKNOX_ENDPOINT: ${{ inputs.accuknox_endpoint }}
         ACCUKNOX_TOKEN: ${{ inputs.accuknox_token }}
         ACCUKNOX_LABEL: ${{ inputs.accuknox_label }}
         SCANNER_VERSION: ${{ inputs.scanner_version }}
@@ -378,6 +383,7 @@ runs:
       id: scan
       shell: bash
       env:
+        ACCUKNOX_ENDPOINT: ${{ inputs.accuknox_endpoint }}
         ACCUKNOX_TOKEN: ${{ inputs.accuknox_token }}
         ACCUKNOX_LABEL: ${{ inputs.accuknox_label }}
         ACCUKNOX_GATE_TOKEN: ${{ inputs.gate_token }}
